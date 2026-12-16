@@ -1,21 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const THEME_KEY = 'sa-portfolio-theme';
-
-function getInitialTheme() {
-  try {
-    const saved = localStorage.getItem(THEME_KEY);
-    if (saved) return saved;
-  } catch {
-    /* storage unavailable */
-  }
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-    ? 'dark'
-    : 'light';
-}
+export const THEME_KEY = 'sa-portfolio-theme';
 
 export function useTheme() {
-  const [theme, setTheme] = useState(getInitialTheme);
+  const [theme, setTheme] = useState(() =>
+    document.body.classList.contains('theme-dark') ? 'dark' : 'light',
+  );
 
   useEffect(() => {
     document.body.classList.toggle('theme-dark', theme === 'dark');

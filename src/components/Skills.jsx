@@ -3,7 +3,7 @@ import { skills } from '../data/content';
 export default function Skills() {
   return (
     <section id="skills">
-      <p className="section-label fade-up">03 · Expertise</p>
+      <p className="section-label fade-up">04 · Expertise</p>
       <h2 className="section-title fade-up">
         Design <em>Skills</em>
       </h2>

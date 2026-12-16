@@ -13,6 +13,8 @@ export default function About() {
               src="https://i.postimg.cc/qRTVYhTv/portfolio-profile.png"
               alt="Portrait of Sabhyata Aryal"
               className="portrait-photo"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -22,12 +24,8 @@ export default function About() {
               <span className="detail-value">Kathmandu, Nepal</span>
             </div>
             <div className="detail-row">
-              <span className="detail-label">Focus</span>
-              <span className="detail-value">UI/UX Design</span>
-            </div>
-            <div className="detail-row">
               <span className="detail-label">Tools</span>
-              <span className="detail-value">Figma · Canva · Git</span>
+              <span className="detail-value">Figma · Canva · Git · MS Office</span>
             </div>
           </div>
         </div>
@@ -38,11 +36,12 @@ export default function About() {
             building with <em>code</em>.
           </h3>
           <p>
-            I am an aspiring UI/UX designer specialising in crafting user-centred interfaces, from
-            research and wireframing through to high-fidelity Figma prototypes.
+            I'm a Computer Science and Information Technology student in Kathmandu,
+            curious about how things are made and how they can work better for the people using them.
+            I enjoy turning ideas into products people actually want to use, from the first sketch to the final build.
           </p>
           <p>
-            My background in code lets me design with real constraints in mind: performance, feasibility,
+            My background in UI/UX lets me keep the real constraints in mind: performance, feasibility,
             and the small interaction details that make products feel alive. I care about typography,
             rhythm, and the quiet decisions that separate <em>good</em> from <em>considered</em>.
           </p>

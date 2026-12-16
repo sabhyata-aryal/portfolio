@@ -59,6 +59,12 @@ body.has-cursor * {
   color: var(--cream)
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -251,6 +257,59 @@ nav {
   gap: 28px
 }
 
+.nav-menu-toggle {
+  display: none;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: .5px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer
+}
+
+.nav-menu-icon,
+.nav-menu-icon::before,
+.nav-menu-icon::after {
+  position: absolute;
+  width: 15px;
+  height: 1px;
+  background: currentColor;
+  transition: transform .3s var(--ease), background .3s var(--ease)
+}
+
+.nav-menu-icon {
+  position: relative
+}
+
+.nav-menu-icon::before,
+.nav-menu-icon::after {
+  content: "";
+  left: 0
+}
+
+.nav-menu-icon::before {
+  transform: translateY(-5px)
+}
+
+.nav-menu-icon::after {
+  transform: translateY(5px)
+}
+
+.nav-menu-toggle[aria-expanded="true"] .nav-menu-icon {
+  background: transparent
+}
+
+.nav-menu-toggle[aria-expanded="true"] .nav-menu-icon::before {
+  transform: rotate(45deg)
+}
+
+.nav-menu-toggle[aria-expanded="true"] .nav-menu-icon::after {
+  transform: rotate(-45deg)
+}
+
 .theme-toggle {
   position: relative;
   width: 34px;
@@ -375,16 +434,6 @@ body.theme-dark .theme-icon-moon {
   animation-delay: .15s
 }
 
-.hero-star {
-  display: inline-block;
-  font-family: var(--sans);
-  font-size: .35em;
-  vertical-align: top;
-  margin-left: .2em;
-  color: var(--ink);
-  animation: spin 12s linear infinite;
-  transform-origin: center
-}
 
 @keyframes reveal {
   from {
@@ -393,12 +442,6 @@ body.theme-dark .theme-icon-moon {
 
   to {
     transform: translateY(0)
-  }
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg)
   }
 }
 
@@ -675,6 +718,105 @@ body.theme-dark .theme-icon-moon {
 .detail-value {
   color: var(--ink);
   font-weight: 500
+}
+
+/* ============ EXPERIENCE ============ */
+#experience {
+  padding-bottom: 40px
+}
+
+.experience-list {
+  max-width: 900px
+}
+
+.experience-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "role date"
+    "company ."
+    "bullets .";
+  column-gap: 48px;
+  row-gap: 12px;
+  align-items: start
+}
+
+.experience-row + .experience-row {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: .5px solid var(--border)
+}
+
+.experience-role {
+  grid-area: role;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(28px, 4.25vw, 56px);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -.01em
+}
+
+.experience-company {
+  grid-area: company;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0
+}
+
+.experience-company p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink)
+}
+
+.experience-company-logo {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  padding: 4px;
+  object-fit: contain;
+  border: .5px solid var(--border);
+  border-radius: 50%;
+  background: var(--cream-2);
+  filter: saturate(.55);
+  opacity: .88
+}
+
+.experience-date {
+  grid-area: date;
+  justify-self: end;
+  margin: 0;
+  padding-top: .35em;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-align: right;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  white-space: nowrap
+}
+
+.experience-bullets {
+  grid-area: bullets;
+  margin: 4px 0 0;
+  padding-left: 20px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 300
+}
+
+.experience-bullets li + li {
+  margin-top: 6px
+}
+
+.experience-bullets li::marker {
+  color: var(--accent)
 }
 
 .about-lede {
@@ -1154,7 +1296,8 @@ body.theme-dark .theme-icon-moon {
   letter-spacing: .05em;
   transition: .4s var(--ease);
   position: relative;
-  overflow: hidden
+  overflow: hidden;
+  overflow-wrap: anywhere
 }
 
 .contact-link::before {
@@ -1271,32 +1414,62 @@ body.theme-dark .theme-icon-moon {
   .project-featured .project-title {
     font-size: 34px
   }
+
+  #contact {
+    padding: 88px 32px
+  }
 }
 
-@media(max-width:760px) {
+@media(max-width:900px) {
   nav {
-    padding: 14px 20px;
-    flex-direction: column;
-    gap: 12px;
-    align-items: flex-start
+    padding: 16px 28px
+  }
+
+  .nav-menu-toggle {
+    display: inline-flex
   }
 
   .nav-right {
-    width: 100%;
-    justify-content: space-between
+    display: none
+  }
+
+  .nav-right.is-open {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding: 24px 28px;
+    background: color-mix(in srgb, var(--cream) 94%, transparent);
+    backdrop-filter: blur(16px) saturate(140%);
+    border-bottom: .5px solid var(--border)
   }
 
   .nav-links {
-    flex-wrap: wrap;
-    gap: 14px
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px
   }
 
   .nav-links a {
-    font-size: 11px
+    padding: 3px 0
   }
 
+  .theme-toggle {
+    align-self: flex-start
+  }
+}
+
+@media(max-width:760px) {
   section {
     padding: 80px 20px
+  }
+
+  .section-title {
+    margin-bottom: 44px
   }
 
   .divider {
@@ -1305,7 +1478,11 @@ body.theme-dark .theme-icon-moon {
 
   #hero {
     min-height: 95vh;
-    padding: 0 20px 40px
+    padding: 112px 20px 40px
+  }
+
+  .hero-name {
+    font-size: clamp(40px, 12vw, 64px)
   }
 
   .hero-orb {
@@ -1336,8 +1513,35 @@ body.theme-dark .theme-icon-moon {
     gap: 48px
   }
 
+  .detail-row {
+    display: grid;
+    grid-template-columns: minmax(76px, .5fr) minmax(0, 1fr);
+    gap: 12px
+  }
+
+  .detail-value {
+    overflow-wrap: anywhere;
+    text-align: right
+  }
+
   .about-portrait-box {
     max-height: 400px
+  }
+
+  .experience-row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "role"
+      "company"
+      "date"
+      "bullets";
+    row-gap: 12px
+  }
+
+  .experience-date {
+    justify-self: start;
+    padding-top: 0;
+    text-align: left
   }
 
   .projects-grid {
@@ -1390,6 +1594,19 @@ body.theme-dark .theme-icon-moon {
     align-items: stretch
   }
 
+  #contact {
+    padding: 80px 20px
+  }
+
+  .contact-link {
+    width: 100%;
+    justify-content: center
+  }
+
+  .footer-note {
+    overflow-wrap: anywhere
+  }
+
   .marquee-track {
     font-size: 22px;
     gap: 32px
@@ -1397,16 +1614,25 @@ body.theme-dark .theme-icon-moon {
 }
 
 @media(max-width:420px) {
-  .hero-name {
-    font-size: 56px
+  nav {
+    padding: 14px 20px
+  }
+
+  .nav-right.is-open {
+    padding: 20px
+  }
+
+  #contact {
+    padding: 64px 16px
   }
 
   .section-title {
+    margin-bottom: 36px;
     font-size: 38px
   }
 
   .contact-headline {
-    font-size: 48px
+    font-size: clamp(40px, 12vw, 48px)
   }
 
   .project-title {
@@ -1415,5 +1641,20 @@ body.theme-dark .theme-icon-moon {
 
   .service-title {
     font-size: 20px
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important
+  }
+
+  .fade-up {
+    opacity: 1;
+    transform: none
   }
 }

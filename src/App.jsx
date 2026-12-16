@@ -3,6 +3,7 @@ import { useTheme } from './hooks/useTheme';
 import About from './components/About';
 import Contact from './components/Contact';
 import Hero from './components/Hero';
+import Experience from './components/Experience';
 import Marquee from './components/Marquee';
 import Nav from './components/Nav';
 import Services from './components/Services';
@@ -31,6 +32,10 @@ export default function App() {
       <div className="divider" />
 
       <About />
+
+      <div className="divider" />
+
+      <Experience />
 
       <div className="divider" />
 

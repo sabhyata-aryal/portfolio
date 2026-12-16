@@ -4,7 +4,7 @@ export default function Contact() {
   return (
     <section id="contact">
       <p className="section-label" style={{ color: 'var(--accent)' }}>
-        05 · Let&apos;s Connect
+        06 · Let&apos;s Connect
       </p>
       <h2 className="contact-headline">
         Have a project <br />

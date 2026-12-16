@@ -35,7 +35,7 @@ function ProjectCard({ project }) {
 export default function Work() {
   return (
     <section id="work">
-      <p className="section-label fade-up">02 · Selected Work</p>
+      <p className="section-label fade-up">03 · Selected Work</p>
       <h2 className="section-title fade-up">
         Projects &amp; <em>Case Studies</em>
       </h2>
@@ -54,6 +54,8 @@ export default function Work() {
               src={featuredProject.image}
               alt={featuredProject.imageAlt}
               className="featured-visual-photo"
+              loading="lazy"
+              decoding="async"
             />
             <span className="featured-visual-tag">{featuredProject.tag}</span>
           </div>

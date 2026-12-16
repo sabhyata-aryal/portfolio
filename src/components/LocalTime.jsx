@@ -10,7 +10,8 @@ export default function LocalTime() {
         hour: '2-digit',
         minute: '2-digit',
       });
-      setTime(`${t} NPT`);
+      const nextTime = `${t} NPT`;
+      setTime((currentTime) => (currentTime === nextTime ? currentTime : nextTime));
     };
 
     tick();

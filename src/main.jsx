@@ -1,11 +1,12 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
+import { THEME_KEY } from './hooks/useTheme.js';
 import './style.css';
 
 const savedTheme = (() => {
   try {
-    return localStorage.getItem('sa-portfolio-theme');
+    return localStorage.getItem(THEME_KEY);
   } catch {
     return null;
   }
@@ -19,8 +20,6 @@ const prefersDark =
 if (savedTheme === 'dark' || prefersDark) {
   document.body.classList.add('theme-dark');
 }
-
-document.documentElement.classList.remove('theme-dark-init');
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

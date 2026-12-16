@@ -4,7 +4,7 @@ export default function Hero() {
   return (
     <section id="hero">
       <div className="hero-bg-text" aria-hidden="true">
-        Design&nbsp;·&nbsp;Design
+        Research&nbsp;·&nbsp;Design&nbsp;·&nbsp;Build&nbsp;·
       </div>
       <div className="hero-orb" aria-hidden="true" />
 
@@ -17,17 +17,16 @@ export default function Hero() {
             <span className="word word-delay" data-text="Aryal">
               Aryal
             </span>
-            <span className="hero-star">✦</span>
           </span>
         </h1>
 
         <div className="hero-role">
-          <span className="role-text">UI/UX Designer</span>
+          <span className="role-text">BSc CSIT Student</span>
         </div>
 
         <p className="hero-sub">
-          Creating intuitive, human-centred digital experiences, from early wireframes and research
-          to polished, interactive Figma prototypes.
+          Creating intuitive, human-centred digital experiences, from early research and UI/UX design
+          to the final build.
         </p>
 
         <div className="hero-cta-row">

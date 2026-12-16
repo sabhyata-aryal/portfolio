@@ -8,7 +8,7 @@ const experiences = [
     startDate: 'August 2026',
     endDate: 'December 2026',
     bullets: [
-      'Researched users through interviews, competitive analysis, personas, and journey maps.',
+      'Researched users through competitive analysis, personas, and user journey maps.',
       'Designed wireframes, prototypes, and responsive UI, backed by a reusable design system',
       'Built the front end of the Demo School Website from my own designs.',
     ],
